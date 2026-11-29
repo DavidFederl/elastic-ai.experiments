@@ -2,6 +2,8 @@ import logging
 from pathlib import Path
 from typing import Callable
 
+import h5py
+import numpy as np
 from numpy import load as np_load
 from torch import Tensor, from_numpy
 from torch.utils.data import Dataset
@@ -165,6 +167,59 @@ class SmaTable(Dataset):
         if self.target_transform is not None:
             target = self.target_transform(target)
 
+        return sample, target
+
+
+class SmaTable_H5(Dataset):
+    """SmaTable read from a single H5 file made by `src/tools/dataset_to_h5.py`.
+
+    Create the file with:
+        uv run src/tools/dataset_to_h5.py src.nn.data.smatable:SmaTable <storage> --root <root>
+
+    The complete split is loaded into memory on construction and the file is closed
+    again. This keeps the dataset safe to use with multiple DataLoader workers.
+    """
+
+    def __init__(
+        self,
+        path: str | Path,
+        train: bool = True,
+        transform: Callable | None = None,
+        target_transform: Callable | None = None,
+    ) -> None:
+        super().__init__()
+        self.transform = transform
+        self.target_transform = target_transform
+        self.train = train
+
+        split = "train" if train else "test"
+        with h5py.File(path, "r") as f:
+            self.data: np.ndarray = f[f"{split}/data"][:]
+            self.targets: np.ndarray = f[f"{split}/targets"][:]
+            self.classes: list[str] = [
+                c.decode() if isinstance(c, bytes) else str(c)
+                for c in f.attrs.get("classes", [])
+            ]
+
+        logger.info(
+            f"Dataset: {self.__class__.__name__} ({'Training' if train else 'Test'})"
+        )
+        logger.debug(f"Total: {len(self.data)} samples")
+        logger.debug(f"Classes: {self.classes}")
+        logger.debug(
+            f"Element Shape: {self.data[0].shape}={self.data[0].size} values total"
+        )
+
+    def __len__(self) -> int:
+        return len(self.data)
+
+    def __getitem__(self, index: int):
+        sample = from_numpy(self.data[index])
+        target = int(self.targets[index])
+        if self.transform is not None:
+            sample = self.transform(sample)
+        if self.target_transform is not None:
+            target = self.target_transform(target)
         return sample, target
 
 

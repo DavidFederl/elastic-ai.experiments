@@ -6,6 +6,7 @@ from .fashionmnist import (
 )
 from .smatable import (
     SmaTable,
+    SmaTable_H5,
     smatable_trainingset_flattened,
     smatable_validationset_flattened,
 )
@@ -20,6 +21,7 @@ __all__ = [
     "fashionmnist_trainingset_flattened",
     "fashionmnist_validationset_flattened",
     "SmaTable",
+    "SmaTable_H5",
     "smatable_trainingset_flattened",
     "smatable_validationset_flattened",
     "get_dataloader",
