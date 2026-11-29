@@ -52,10 +52,10 @@ def main(
     write_run_info(Path(config.log_dir), asdict(config))
 
     cpus = os.environ.get("SLURM_CPUS_PER_TASK")
-    if cpus is not None and int(cpus) != config.num_workers:
+    if cpus is not None and config.num_workers > int(cpus):
         message = (
-            f"num_workers is {config.num_workers}, but the job has {cpus} CPUs "
-            "(--cpus-per-task). Set both to the same value."
+            f"num_workers is {config.num_workers}, but the job has only {cpus} CPUs "
+            "(--cpus-per-task). Lower num_workers or raise --cpus-per-task."
         )
         logger.warning(message)
         typer.secho(f"Warning: {message}", fg=typer.colors.YELLOW, err=True)

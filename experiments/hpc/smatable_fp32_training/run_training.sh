@@ -4,10 +4,10 @@
 #   sbatch run_training.sh [config.yaml] [seed]
 #SBATCH --job-name=smatable_fp32_training_DF
 #SBATCH --partition=GPU-small
-#SBATCH --time=00:30:00
-#SBATCH --mem=4G
+#SBATCH --time=00:10:00
+#SBATCH --mem=2G
 #SBATCH --gres=gpu:1
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=1
 #SBATCH --array=0-9
 #SBATCH --output=/lustre/scratch/smdafede-smatable_training/%j/smatable_fp32.out
 #SBATCH --error=/lustre/scratch/smdafede-smatable_training/%j/smatable_fp32.err
