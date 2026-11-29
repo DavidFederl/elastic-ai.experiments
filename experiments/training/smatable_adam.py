@@ -13,12 +13,12 @@ from torch.nn.modules import CrossEntropyLoss
 from torch.utils.data import DataLoader
 
 from src.nn.data import (
-    SmarTable,
+    SmaTable,
     get_dataloader,
 )
 
 # from src.nn.model import linear_v1_eai, linear_v1_torch
-from src.nn.model.smartable import FPModel, FxPModel, LQModel
+from src.nn.model.smatable import FPModel, FxPModel, LQModel
 from src.nn.training import TrainingBuilder, set_initial_seed
 from src.tools.training_report import plot_run
 from src.utils import setup_logging
@@ -26,12 +26,12 @@ from src.utils import setup_logging
 logger = logging.getLogger(__name__)
 app = typer.Typer()
 
-training_ds: SmarTable = SmarTable(
+training_ds: SmaTable = SmaTable(
     root=Path("datasets"),
     train=True,
 )
 training_dl: DataLoader
-validation_ds: SmarTable = SmarTable(root=Path("datasets"), train=False)
+validation_ds: SmaTable = SmaTable(root=Path("datasets"), train=False)
 validation_dl: DataLoader
 
 type Sequential = Sequential_torch | Module

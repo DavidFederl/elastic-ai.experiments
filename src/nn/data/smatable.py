@@ -10,7 +10,7 @@ from torchvision import transforms
 logger = logging.getLogger(__name__)
 
 
-class SmarTable(Dataset):
+class SmaTable(Dataset):
     def __init__(
         self,
         root: str | Path,
@@ -18,7 +18,7 @@ class SmarTable(Dataset):
         transform: Callable | None = None,
         target_transform: Callable | None = None,
     ) -> None:
-        """SmarTable dataset with leave-a-person-out.
+        """SmaTable dataset with leave-a-person-out.
 
         It splits the dataset into training and test sets based on subjects.
         The first 80% of subjects are used for training, and the remaining 20% are used for testing.
@@ -41,7 +41,7 @@ class SmarTable(Dataset):
         super().__init__()
 
         self.root = root if isinstance(root, Path) else Path(root)
-        self.root = self.root.joinpath("SmarTable")
+        self.root = self.root.joinpath("SmaTable")
         if not self._check_exists(self.root):
             raise RuntimeError("Dataset folder not found!")
 
@@ -168,22 +168,22 @@ class SmarTable(Dataset):
         return sample, target
 
 
-def smartable_trainingset_flattened() -> SmarTable:
+def smatable_trainingset_flattened() -> SmaTable:
     transformations: transforms.Compose = transforms.Compose(
         [
             transforms.Lambda(lambda x: Tensor.flatten(x)),
         ]
     )
-    return SmarTable(root="datasets", train=True, transform=transformations)
+    return SmaTable(root="datasets", train=True, transform=transformations)
 
 
-def smartable_validationset_flattened() -> SmarTable:
+def smatable_validationset_flattened() -> SmaTable:
     transformations: transforms.Compose = transforms.Compose(
         [
             transforms.Lambda(lambda x: Tensor.flatten(x)),
         ]
     )
-    return SmarTable(root="datasets", train=False, transform=transformations)
+    return SmaTable(root="datasets", train=False, transform=transformations)
 
 
 if __name__ == "__main__":
@@ -192,5 +192,5 @@ if __name__ == "__main__":
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",  # Log format
         datefmt="%Y-%m-%d %H:%M:%S",  # Date format
     )
-    ds = smartable_trainingset_flattened()
+    ds = smatable_trainingset_flattened()
     print(f"data={ds[0][0]} ({ds[0][0].shape})\ntarget={ds[1][0]}")

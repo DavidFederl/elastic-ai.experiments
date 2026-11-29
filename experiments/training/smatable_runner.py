@@ -2,7 +2,7 @@ from pathlib import Path
 
 import typer
 
-from experiments.training.smartable_adam import Device, fixed_point, floating_point
+from experiments.training.smatable_adam import Device, fixed_point, floating_point
 
 app = typer.Typer()
 

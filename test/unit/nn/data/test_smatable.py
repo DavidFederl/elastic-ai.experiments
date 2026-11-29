@@ -5,23 +5,23 @@ import pytest
 import torch
 from torchvision import transforms
 
-from src.nn.data.smartable import (
-    SmarTable,
-    smartable_trainingset_flattened,
-    smartable_validationset_flattened,
+from src.nn.data.smatable import (
+    SmaTable,
+    smatable_trainingset_flattened,
+    smatable_validationset_flattened,
 )
 
 
 @pytest.fixture
 def mock_dataset_dir(tmp_path):
     """Create a mock dataset directory structure for testing."""
-    # Create SmarTable directory first
-    smartable_dir = tmp_path / "SmarTable"
-    smartable_dir.mkdir()
+    # Create SmaTable directory first
+    smatable_dir = tmp_path / "SmaTable"
+    smatable_dir.mkdir()
 
-    # Create mock subjects inside SmarTable directory
+    # Create mock subjects inside SmaTable directory
     for subject_id in range(1, 4):  # 3 subjects total
-        subject_dir = smartable_dir / f"subject_{subject_id}"
+        subject_dir = smatable_dir / f"subject_{subject_id}"
         subject_dir.mkdir()
 
         # Create mock sessions
@@ -51,9 +51,9 @@ def mock_dataset_dir(tmp_path):
     return tmp_path
 
 
-def test_smartable_initialization(mock_dataset_dir):
-    """Test that SmarTable initializes correctly."""
-    dataset = SmarTable(root=mock_dataset_dir, train=True)
+def test_smatable_initialization(mock_dataset_dir):
+    """Test that SmaTable initializes correctly."""
+    dataset = SmaTable(root=mock_dataset_dir, train=True)
 
     assert dataset.train
     assert dataset.classes == [
@@ -68,10 +68,10 @@ def test_smartable_initialization(mock_dataset_dir):
     assert len(dataset.data) == len(dataset.targets)
 
 
-def test_smartable_train_test_split(mock_dataset_dir):
+def test_smatable_train_test_split(mock_dataset_dir):
     """Test that train/test split works correctly."""
-    train_dataset = SmarTable(root=mock_dataset_dir, train=True)
-    test_dataset = SmarTable(root=mock_dataset_dir, train=False)
+    train_dataset = SmaTable(root=mock_dataset_dir, train=True)
+    test_dataset = SmaTable(root=mock_dataset_dir, train=False)
 
     # Training set should have more samples than test set
     assert len(train_dataset) > len(test_dataset)
@@ -87,9 +87,9 @@ def test_smartable_train_test_split(mock_dataset_dir):
     assert len(test_dataset) == pytest.approx(24, abs=5)
 
 
-def test_smartable_getitem(mock_dataset_dir):
+def test_smatable_getitem(mock_dataset_dir):
     """Test that __getitem__ returns correct data format."""
-    dataset = SmarTable(root=mock_dataset_dir, train=True)
+    dataset = SmaTable(root=mock_dataset_dir, train=True)
 
     # Test getting a single item
     sample, target = dataset[0]
@@ -99,12 +99,12 @@ def test_smartable_getitem(mock_dataset_dir):
     assert 0 <= target < len(dataset.classes)
 
 
-def test_smartable_transforms(mock_dataset_dir):
+def test_smatable_transforms(mock_dataset_dir):
     """Test that transforms are applied correctly."""
     # Mock transform that adds 1 to all values
     mock_transform = MagicMock(return_value=torch.tensor([2.0, 3.0]))
 
-    dataset = SmarTable(
+    dataset = SmaTable(
         root=mock_dataset_dir,
         train=True,
         transform=mock_transform,
@@ -120,31 +120,31 @@ def test_smartable_transforms(mock_dataset_dir):
     assert target == dataset.targets[0] * 2
 
 
-def test_smartable_flattened_functions():
+def test_smatable_flattened_functions():
     """Test the convenience functions for flattened datasets."""
-    with patch("src.nn.data.smartable.SmarTable") as mock_smartable:
+    with patch("src.nn.data.smatable.SmaTable") as mock_smatable:
         mock_instance = MagicMock()
-        mock_smartable.return_value = mock_instance
+        mock_smatable.return_value = mock_instance
 
         # Test training set function
-        _ = smartable_trainingset_flattened()
-        # Check that SmarTable was called with correct parameters
-        assert mock_smartable.call_count == 1
-        call_args = mock_smartable.call_args
+        _ = smatable_trainingset_flattened()
+        # Check that SmaTable was called with correct parameters
+        assert mock_smatable.call_count == 1
+        call_args = mock_smatable.call_args
         assert call_args[1]["root"] == "datasets"
         assert call_args[1]["train"]
         assert isinstance(call_args[1]["transform"], transforms.Compose)
 
         # Test validation set function
-        _ = smartable_validationset_flattened()
-        assert mock_smartable.call_count == 2
-        call_args = mock_smartable.call_args
+        _ = smatable_validationset_flattened()
+        assert mock_smatable.call_count == 2
+        call_args = mock_smatable.call_args
         assert call_args[1]["root"] == "datasets"
         assert not call_args[1]["train"]
         assert isinstance(call_args[1]["transform"], transforms.Compose)
 
 
-def test_smartable_error_handling():
+def test_smatable_error_handling():
     """Test error handling for invalid dataset paths."""
     with pytest.raises(RuntimeError, match="Dataset folder not found!"):
-        SmarTable(root="/nonexistent/path", train=True)
+        SmaTable(root="/nonexistent/path", train=True)
