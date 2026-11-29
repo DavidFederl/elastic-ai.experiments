@@ -1,0 +1,10 @@
+# Settings of the SmaTable FP32 training run.
+# $WS and $RUN_DIR are set by run_training.sh and expanded when the file is loaded.
+# H5 file made by src/tools/dataset_to_h5.py
+dataset: $WS/datasets/smatable/smatable.h5
+log_dir: $RUN_DIR/logs
+seed: 42
+epochs: 100
+batch_size: 512
+# keep equal to --cpus-per-task in run_training.sh
+num_workers: 4
