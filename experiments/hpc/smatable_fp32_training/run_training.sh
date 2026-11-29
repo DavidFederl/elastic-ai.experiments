@@ -4,7 +4,7 @@
 #   sbatch run_training.sh [config.yaml] [seed]
 #SBATCH --job-name=smatable_fp32_training_DF
 #SBATCH --partition=GPU-small
-#SBATCH --time=00:10:00
+#SBATCH --time=00:20:00
 #SBATCH --mem=2G
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=1

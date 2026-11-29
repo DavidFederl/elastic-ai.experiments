@@ -4,7 +4,7 @@
 dataset: $WS/datasets/smatable/smatable.h5
 log_dir: $RUN_DIR/logs
 seed: 42
-epochs: 200
+epochs: 500
 batch_size: 512
 # the data is held in memory, so no worker processes; must not exceed --cpus-per-task in run_training.sh
 num_workers: 0
